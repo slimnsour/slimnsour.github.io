@@ -191,9 +191,22 @@ section {
   opacity: 0;
 }
 
-.gallery-item:hover .gallery-overlay {
-  opacity: 1;
-  background: rgba(255, 255, 255, 0.72);
+/* HOVER EFFECTS ONLY ON MOUSE / TRACKPAD DEVICES */
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item:hover .gallery-overlay {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.72);
+  }
+}
+
+/* PREVENT STICKY HOVER EFFECTS ON TOUCHSCREENS */
+
+@media (hover: none), (pointer: coarse) {
+  .gallery-item:hover .gallery-overlay {
+    opacity: 0;
+    background: transparent;
+  }
 }
 
 .gallery-title {

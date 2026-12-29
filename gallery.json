@@ -78,7 +78,7 @@
       ]
     },
     {
-      "title": "12-ycse",
+      "title": "You Can See Everything",
       "cover": "images/paintings/12-ycse.png",
       "images": [
         "images/paintings/12-ycse.png"
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "title": "fin",
+      "title": "Found a Stick!",
       "cover": "images/paintings/fin.jpg",
       "images": [
         "images/paintings/fin.jpg"
@@ -198,6 +198,5 @@
         "images/projects/issho_big.jpg"
       ]
     }
-  ],
-  "saloniblur": []
+  ]
 }
