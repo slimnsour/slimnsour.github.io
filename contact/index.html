@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - slimnsour</title>
+</head>
+
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="contact-page">
+
+    <section class="contact-profile">
+
+      <div class="profile-image">
+        <img
+          src="/images/profile.jpg"
+          alt="Portrait"
+        >
+      </div>
+
+      <div class="profile-info">
+
+        <h2>About Me</h2>
+
+        <p>
+          I'm an artist based in Toronto and I specialize in gouache + digital illustrations.
+        </p>
+
+        <p>
+          For inquiries or collaborations, feel free to get in touch!
+        </p>
+
+        <div class="contact-links">
+
+          <a href="mailto:slimnsour@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m3 7 9 6 9-6"/>
+            </svg>
+          </a>
+
+          <a
+            href="https://www.instagram.com/slimnsour/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.8"
+                      fill="currentColor"/>
+            </svg>
+          </a>
+
+        </div>
+
+        <div class="contact-email">
+          <a href="mailto:slimnsour@gmail.com">
+            slimnsour@gmail.com
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+
+  <script>
+
+    // ALWAYS START AT TOP ON REFRESH
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+window.scrollTo(0, 0);
+
+    // LOAD SHARED HEADER AND FOOTER
+
+    async function loadPartials() {
+
+      try {
+
+        // LOAD HEADER
+
+        const header = await fetch("/partials/header.html");
+
+        if (!header.ok) {
+          throw new Error("Could not load header.html");
+        }
+
+        document.getElementById("site-header").innerHTML =
+          await header.text();
+
+
+        // SET ACTIVE NAVIGATION PAGE
+
+        // SET ACTIVE NAVIGATION PAGE
+
+function normalizePath(path) {
+  let normalized = path.replace(/\/index\.html$/, "");
+  normalized = normalized.replace(/\/+$/, "");
+
+  return normalized || "/";
+}
+
+const currentPath = normalizePath(window.location.pathname);
+
+document.querySelectorAll("#site-header nav a").forEach(link => {
+
+  const linkPath = normalizePath(
+    new URL(link.getAttribute("href"), window.location.origin).pathname
+  );
+
+  if (linkPath === currentPath) {
+    link.setAttribute("aria-current", "page");
+  }
+
+});
+
+
+        // LOAD FOOTER
+
+        const footer = await fetch("/partials/footer.html");
+
+        if (!footer.ok) {
+          throw new Error("Could not load footer.html");
+        }
+
+        document.getElementById("site-footer").innerHTML =
+          await footer.text();
+
+
+      } catch (error) {
+
+        console.error("Could not load page elements:", error);
+
+      } finally {
+
+        document.body.classList.add("page-loaded");
+
+      }
+
+    }
+
+
+    loadPartials();
+
+  </script>
+
+</body>
+</html>

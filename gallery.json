@@ -1,0 +1,189 @@
+{
+  "paintings": [
+    {
+      "title": "Cenote",
+      "cover": "images/paintings/01-cenote.jpg",
+      "images": [
+        "images/paintings/01-cenote.jpg"
+      ]
+    },
+    {
+      "title": "Bosatsu",
+      "cover": "images/paintings/02-bosatsu.png",
+      "images": [
+        "images/paintings/02-bosatsu.png"
+      ]
+    },
+    {
+      "title": "Poetry",
+      "cover": "images/paintings/03-poetry.jpg",
+      "images": [
+        "images/paintings/03-poetry.jpg"
+      ]
+    },
+    {
+      "title": "Lion Rock",
+      "cover": "images/paintings/04-rock.jpg",
+      "images": [
+        "images/paintings/04-rock.jpg"
+      ]
+    },
+    {
+      "title": "Riverdale Farm",
+      "cover": "images/paintings/05-riverdale.jpg",
+      "images": [
+        "images/paintings/05-riverdale.jpg"
+      ]
+    },
+    {
+      "title": "Colonel Danforth Park",
+      "cover": "images/paintings/06-forest.jpg",
+      "images": [
+        "images/paintings/06-forest.jpg"
+      ]
+    },
+    {
+      "title": "Forest Prince",
+      "cover": "images/paintings/07-forest.jpg",
+      "images": [
+        "images/paintings/07-forest.jpg"
+      ]
+    },
+    {
+      "title": "Save the Bees",
+      "cover": "images/paintings/08-bees.jpg",
+      "images": [
+        "images/paintings/08-bees.jpg"
+      ]
+    },
+    {
+      "title": "OTGW Background Study",
+      "cover": "images/paintings/09-done.jpg",
+      "images": [
+        "images/paintings/09-done.jpg"
+      ]
+    },
+    {
+      "title": "Shimizu",
+      "cover": "images/paintings/10-jazz.jpg",
+      "images": [
+        "images/paintings/10-jazz.jpg"
+      ]
+    },
+    {
+      "title": "Sugar Birch",
+      "cover": "images/paintings/11-orange.jpg",
+      "images": [
+        "images/paintings/11-orange.jpg"
+      ]
+    },
+    {
+      "title": "YCSE",
+      "cover": "images/paintings/12-ycse.jpg",
+      "images": [
+        "images/paintings/12-ycse.jpg"
+      ]
+    },
+    {
+      "title": "Got Any Gear?",
+      "cover": "images/paintings/dirtydiffsmallercctxt2.jpg",
+      "images": [
+        "images/paintings/dirtydiffsmallercctxt2.jpg"
+      ]
+    },
+    {
+      "title": "Siena",
+      "cover": "images/paintings/italyhihi.png",
+      "images": [
+        "images/paintings/italyhihi.png"
+      ]
+    },
+    {
+      "title": "Jazz Drawings",
+      "cover": "images/paintings/jazzcover3.jpg",
+      "images": [
+        "images/paintings/jazzcover3.jpg"
+      ]
+    },
+    {
+      "title": "Ping Pong",
+      "cover": "images/paintings/martytallnoise.jpg",
+      "images": [
+        "images/paintings/martytallnoise.jpg"
+      ]
+    },
+    {
+      "title": "Commission",
+      "cover": "images/paintings/saloniblur.jpg",
+      "images": [
+        "images/paintings/saloniblur.jpg"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "IMG_2749",
+      "cover": "images/projects/IMG_2749.PNG",
+      "images": [
+        "images/projects/IMG_2749.PNG"
+      ]
+    },
+    {
+      "title": "basque",
+      "cover": "images/projects/basque.png",
+      "images": [
+        "images/projects/basque.png"
+      ]
+    },
+    {
+      "title": "bendersfull",
+      "cover": "images/projects/bendersfull.png",
+      "images": [
+        "images/projects/bendersfull.png"
+      ]
+    },
+    {
+      "title": "cafean",
+      "cover": "images/projects/cafean.jpg",
+      "images": [
+        "images/projects/cafean.jpg"
+      ]
+    },
+    {
+      "title": "issho_big",
+      "cover": "images/projects/issho_big.jpg",
+      "images": [
+        "images/projects/issho_big.jpg"
+      ]
+    },
+    {
+      "title": "savethebees3",
+      "cover": "images/projects/savethebees3.jpg",
+      "images": [
+        "images/projects/savethebees3.jpg"
+      ]
+    },
+    {
+      "title": "sdasa1",
+      "cover": "images/projects/sdasa1.jpg",
+      "images": [
+        "images/projects/sdasa1.jpg"
+      ]
+    },
+    {
+      "title": "sdasa2",
+      "cover": "images/projects/sdasa2.jpg",
+      "images": [
+        "images/projects/sdasa2.jpg"
+      ]
+    },
+    {
+      "title": "tableback",
+      "cover": "images/projects/tableback.png",
+      "images": [
+        "images/projects/tableback.png"
+      ]
+    }
+  ],
+  "saloniblur": []
+}

@@ -1,148 +1,252 @@
----
-layout: default
-title: Salim Mansour | Projects
----
-<div class="posts">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — slimnsour</title>
+</head>
+
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="gallery" id="projects-gallery"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+
+    // ALWAYS START AT TOP ON REFRESH
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+window.scrollTo(0, 0);
+
+    const ROOT = "/";
+
+    // LOAD SHARED HEADER AND FOOTER
+
+    async function loadPartials() {
+      try {
+        const header = await fetch(ROOT + "partials/header.html");
+
+        if (!header.ok) {
+          throw new Error("Could not load header.html");
+        }
+
+        document.getElementById("site-header").innerHTML =
+          await header.text();
+
+        // SET ACTIVE NAVIGATION PAGE
+        const currentPage =
+          window.location.pathname.split("/").filter(Boolean).pop()
+          || "index.html";
+
+        document.querySelectorAll("#site-header nav a").forEach(link => {
+          const linkPage = link.getAttribute("href")
+            .split("#")[0]
+            .split("/")
+            .filter(Boolean)
+            .pop() || "index.html";
+
+          if (linkPage === currentPage) {
+            link.setAttribute("aria-current", "page");
+          }
+        });
+
+        const footer = await fetch(ROOT + "partials/footer.html");
+
+        if (!footer.ok) {
+          throw new Error("Could not load footer.html");
+        }
+
+        document.getElementById("site-footer").innerHTML =
+          await footer.text();
+
+      } catch (error) {
+        console.error("Could not load page elements:", error);
+      }
+    }
+
+    loadPartials();
 
 
+    // IMAGE FADE-IN
 
-  <h1><u>Projects</u></h1>
+    function enableImageFade(img, index = 0) {
+      img.classList.add("fade-image");
 
-  <h1 style="color:#5e2b97">Fish Bowl</h1>
-  <article class="post">
+      const showImage = () => {
+        setTimeout(() => {
+          requestAnimationFrame(() => {
+            img.classList.add("loaded");
+          });
+        }, 200 + index * 80);
+      };
 
-  <!-- <div class="entry"> -->
-
-  <div class="entry">
-    <img src="/images/fb1.png" alt="HTML5 Icon" width="450">
-      <img src="/images/fb2.png" alt="HTML5 Icon" width="450">
-        <!-- <img src="/images/fb3.png" alt="HTML5 Icon" width="250"> -->
-    <p>
-
-
-		</p>
-  <p><b><a href="https://www.instagram.com/p/CciKw5iu0aH/" style="color:#5e2b97">[Video]</a></b></p>
-  <p>Fish Bowl is a rhythm game based on the <b><a href="https://youtu.be/FY-CjOJCjJE" style="color:#5e2b97">Kero Kero Bonito song</a></b> of the same name. <br>
-    Join Squish on a simple but challenging stroll through his home and enjoy the sights along the way! <br>
-    *Prototype made in a weekend.
-  </p>
-
-  </div>
-
-  </div>
-
-  <h1 style="color:#5e2b97">Karate Man 3D</h1>
-  <article class="post">
-
-  <div class="entry">
-		<!-- <img src="/images/catnmouse.gif" alt="HTML5 Icon" width="520"> -->
-		<iframe width="840" height="472.5" src="https://www.youtube.com/embed/7icLi0rbgHc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    <p>
+      if (img.complete && img.naturalWidth > 0) {
+        showImage();
+      } else {
+        img.addEventListener("load", showImage, { once: true });
+      }
+    }
 
 
-		</p>
-    <p><b><a href="/assets/KarateMan_Windows.zip" style="color:#5e2b97">[Download]&nbsp;</a></b><b><a href="/karate" style="color:#5e2b97">[Play in Browser]</a></b></p>
-  <p>A recreation of the Karate Man minigame from the Rhythm Heaven series in Unity. Punch flying objects to the beat as part of your training!<br>
-    Made this in a week as a base case to build a rhythm minigame framework.
-  </p>
+    // LOAD PROJECT GALLERY
 
-  </div>
+    async function loadProjects() {
+      try {
+        const response = await fetch(ROOT + "gallery.json");
 
-  </article>
+        if (!response.ok) {
+          throw new Error("Could not load gallery.json");
+        }
 
-  <h1 style="color:#5e2b97">Tempest Game Jam</h1>
-  <article class="post">
+        const galleries = await response.json();
+        const projects = galleries.projects || [];
+        const container = document.getElementById("projects-gallery");
 
-  <div class="entry">
-		<!-- <img src="/images/catnmouse.gif" alt="HTML5 Icon" width="520"> -->
-		<iframe width="840" height="472.5" src="https://www.youtube.com/embed/H1yox6RdOKo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-    <p>
+        container.replaceChildren();
 
+        const items = await Promise.all(
+          projects.map(project => new Promise(resolve => {
+            const cover = new Image();
 
-		</p>
-  <p>Remixed the classic arcade game Tempest in C++, adding new features like a spin mechanic, a combo system, and custom maps.  <br>
-    Submission for Ubisoft Toronto NEXT Competition 2020.
-  </p>
+            cover.onload = () => {
+              resolve({
+                ...project,
+                images: project.images?.length
+                  ? project.images
+                  : [project.cover],
+                width: cover.naturalWidth,
+                height: cover.naturalHeight
+              });
+            };
 
-  </div>
+            cover.onerror = () => {
+              console.error("Image failed:", project.cover);
+              resolve(null);
+            };
 
-  </article>
-  <!------>
+            cover.src = ROOT + project.cover;
+          }))
+        );
 
-  <h1 style="color:#5e2b97">Cat and Mouse A.I.</h1>
-  <article class="post">
+        const validProjects = items.filter(Boolean);
 
-  <div class="entry">
-		<img src="/images/catnmouse.gif" alt="HTML5 Icon" width="520">
-		<p>
+        // SEPARATE BY ORIENTATION
 
+        const landscape = validProjects.filter(
+          project => project.width > project.height
+        );
 
-		</p>
-  <p>Developed artificial intelligence for a cat and mouse game where the AI mouse must collect all the cheese while avoiding the cats chasing it.  <br>
-    Applied techiniques including A*, minimax, and feature-based q-learning to ensure the mouse would win in a variety of scenarios.
-  </p>
+        const other = validProjects.filter(
+          project => project.width <= project.height
+        );
 
-  </div>
+        // ALTERNATE LAYOUT
 
-  </article>
+        const arranged = [];
 
-  <h1 style="color:#5e2b97">Ray Tracer</h1>
-  <article class="post">
+        let portraitIndex = 0;
+        let landscapeIndex = 0;
+        let pattern = 0;
 
-  <div class="entry">
-    <img src="/images/path.png" alt="HTML5 Icon" width="250">
-      <img src="/images/kirb.jpg" alt="HTML5 Icon" width="250">
-        <img src="/images/fearinoc.jpg" alt="HTML5 Icon" width="250">
-    <p>
+        while (
+          portraitIndex < other.length ||
+          landscapeIndex < landscape.length
+        ) {
+          if (pattern % 2 === 0) {
+            for (let i = 0; i < 2; i++) {
+              if (portraitIndex < other.length) {
+                arranged.push(other[portraitIndex++]);
+              }
+            }
 
+            if (landscapeIndex < landscape.length) {
+              arranged.push(landscape[landscapeIndex++]);
+            }
+          } else {
+            if (landscapeIndex < landscape.length) {
+              arranged.push(landscape[landscapeIndex++]);
+            }
 
-    </p>
-  <p>2D and 3D ray tracer built in C, using linear algebra concepts and Phong illumination model to render complex scenes, also with the ability to use path tracing. <br>
-  Implemented antialiasing, texture/normal mapping, refractive objects, multithreading, soft shadows, depth-of-field, and more.</p>
-  </div>
+            for (let i = 0; i < 2; i++) {
+              if (portraitIndex < other.length) {
+                arranged.push(other[portraitIndex++]);
+              }
+            }
+          }
 
-  </article>
+          pattern++;
+        }
 
-  <h1 style="color:#5e2b97">Balloonatics</h1>
-  <article class="post">
+        // CREATE PROJECT THUMBNAILS
 
-  <div class="entry">
-		<img src="/images/breakout.gif" alt="HTML5 Icon" width="520">
-		<p>
+        arranged.forEach((project, index) => {
+          const item = document.createElement("div");
+          item.className = "gallery-item";
 
+          if (project.width > project.height) {
+            item.classList.add("landscape");
+          }
 
-		</p>
-  <p><b><a href="https://github.com/slimnsour/balloonatics" style="color:#5e2b97">[Repository]</a></b></p>
-  <p>Developed an arena platformer using GameMaker:Studio set in a grotesque hellscape, where running in any direction will loop you back to where you began. <br>
-    Use your balloon for gliding and blasting to survival!</p>
+          const link = document.createElement("a");
+          link.href = project.projectPage
+            ? ROOT + project.projectPage
+            : ROOT + project.cover;
 
-  </div>
+          link.className = "artwork-thumbnail";
 
-  </article>
+          const img = document.createElement("img");
+          img.src = ROOT + project.cover;
+          img.alt = project.title || "Untitled";
+          img.loading = "lazy";
 
-  
+          enableImageFade(img, index);
 
+          link.appendChild(img);
 
-    <h1 style="color:#5e2b97">Tractify</h1>
-    <article class="post">
+          const overlay = document.createElement("div");
+          overlay.className = "gallery-overlay";
 
-    <div class="entry">
-  		<img src="/images/tract.png" alt="HTML5 Icon" width="200">
-    		<img src="/images/jc1.png" alt="HTML5 Icon" width="200">
-      		<img src="/images/jc2.png" alt="HTML5 Icon" width="200">
-        		<img src="/images/jc3.png" alt="HTML5 Icon" width="200">
-  		<p>
+          const title = document.createElement("div");
+          title.className = "gallery-title";
+          title.textContent = project.title || "Untitled";
 
+          overlay.appendChild(title);
 
-  		</p>
-    <p><b><a href="https://github.com/TIGRLab/tractify" style="color:#5e2b97">[Repository]</a></b></p>
-    <p>Powerful pipeline for generating tractograms on the Nipype framework, built for preprocessing neuroimaging data efficiently and reproducibly. <br>
-    Combines top-of-the-line features from neuroscience and programming, including containerizing for supercomputing and new skullstripping method from niworkflows.</p>
+          if (project.projectPage) {
+            const projectLink = document.createElement("a");
+            projectLink.href = ROOT + project.projectPage;
+            projectLink.className = "project-link";
+            projectLink.textContent = "View project →";
 
+            overlay.appendChild(projectLink);
+          }
 
-    </div>
+          item.appendChild(link);
+          item.appendChild(overlay);
+          container.appendChild(item);
+        });
 
+      } catch (error) {
+        console.error("Project gallery error:", error);
+      } finally {
+        document.body.classList.add("page-loaded");
+      }
+    }
 
-    </article>
+    loadProjects();
+  </script>
 
-</div>
+</body>
+</html>

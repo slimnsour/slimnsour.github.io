@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name — Artist Portfolio</title>
+
+  <style>
+    :root {
+      --background: #faf7f3;
+      --blue: #5286d5;
+      --text: #333333;
+      --gap: 5px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    /* HEADER */
+
+    header {
+      text-align: center;
+      padding: 43px 20px 0;
+    }
+
+    .artist-name {
+      margin: 0;
+      color: var(--blue);
+      font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: clamp(38px, 7vw, 62px);
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 37px;
+    }
+
+    nav a {
+      color: var(--blue);
+      font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: 11px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.5;
+    }
+
+    /* SECTIONS */
+
+    section {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 60px 30px 20px;
+      scroll-margin-top: 20px;
+    }
+
+    .section-title {
+      color: var(--blue);
+      font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: 17px;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 0 0 42px;
+    }
+/* VSCO-STYLE GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  align-items: start;
+  grid-auto-flow: dense;
+}
+
+.gallery a {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e9e5df;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.3s;
+}
+
+.gallery a:hover img {
+  opacity: 0.8;
+}
+
+/* LANDSCAPE IMAGES */
+
+.gallery a.landscape {
+  grid-column: span 2;
+  aspect-ratio: 8 / 5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+    /* CONTACT */
+
+    .contact {
+      text-align: center;
+      padding-bottom: 100px;
+    }
+
+    .contact a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      color: #999;
+      font-size: 10px;
+      padding: 25px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      header {
+        padding-top: 35px;
+      }
+
+      nav {
+        gap: 15px;
+        margin-top: 25px;
+      }
+
+      section {
+        padding: 50px 12px 15px;
+      }
+
+      .section-title {
+        margin-bottom: 28px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1 class="artist-name">YOUR NAME</h1>
+
+    <nav>
+      <a href="#paintings">Paintings</a>
+      <a href="#concepts">Concepts</a>
+      <a href="#photos">Photos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="paintings">
+      <h2 class="section-title">Paintings</h2>
+      <div class="gallery" id="paintings-gallery"></div>
+    </section>
+
+    <section id="concepts">
+      <h2 class="section-title">Concepts</h2>
+      <div class="gallery" id="concepts-gallery"></div>
+    </section>
+
+    <section id="photos">
+      <h2 class="section-title">Photos</h2>
+      <div class="gallery" id="photos-gallery"></div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 class="section-title">Contact</h2>
+
+      <p>For inquiries and collaborations:</p>
+
+      <p>
+        <a href="mailto:your@email.com">
+          your@email.com
+        </a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 YOUR NAME
+  </footer>
+
+  <script>
+
+    async function loadGallery() {
+      try {
+        const response = await fetch("./gallery.json");
+
+        if (!response.ok) {
+          throw new Error("Could not load gallery.json");
+        }
+
+        const galleries = await response.json();
+
+        for (const [category, images] of Object.entries(galleries)) {
+          const container = document.getElementById(
+            `${category}-gallery`
+          );
+
+          if (!container) continue;
+
+          container.replaceChildren();
+
+          const items = await Promise.all(
+            images.map(image => new Promise(resolve => {
+              const img = new Image();
+
+              img.onload = () => {
+                resolve({
+                  src: image,
+                  width: img.naturalWidth,
+                  height: img.naturalHeight
+                });
+              };
+
+              img.onerror = () => {
+                console.error("Image failed:", image);
+                resolve(null);
+              };
+
+              img.src = image;
+            }))
+          );
+
+          const validImages = items.filter(Boolean);
+
+          // Separate images by orientation
+          
+// Separate images by orientation
+const landscape = validImages.filter(
+  img => img.width > img.height
+);
+
+const other = validImages.filter(
+  img => img.width <= img.height
+);
+
+const arranged = [];
+
+let portraitIndex = 0;
+let landscapeIndex = 0;
+let pattern = 0;
+
+// Alternate:
+// Portrait, Portrait, Landscape
+// Landscape, Portrait, Portrait
+
+while (
+  portraitIndex < other.length ||
+  landscapeIndex < landscape.length
+) {
+
+  if (pattern % 2 === 0) {
+
+    // Two portraits followed by landscape
+    for (let i = 0; i < 2; i++) {
+      if (portraitIndex < other.length) {
+        arranged.push(other[portraitIndex++]);
+      }
+    }
+
+    if (landscapeIndex < landscape.length) {
+      arranged.push(landscape[landscapeIndex++]);
+    }
+
+  } else {
+
+    // Landscape followed by two portraits
+    if (landscapeIndex < landscape.length) {
+      arranged.push(landscape[landscapeIndex++]);
+    }
+
+    for (let i = 0; i < 2; i++) {
+      if (portraitIndex < other.length) {
+        arranged.push(other[portraitIndex++]);
+      }
+    }
+  }
+
+  pattern++;
+}
+
+
+          // Create gallery elements
+          arranged.forEach(image => {
+            const link = document.createElement("a");
+
+            link.href = image.src;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            if (image.width > image.height) {
+              link.classList.add("landscape");
+            }
+
+            const img = document.createElement("img");
+
+            img.src = image.src;
+            img.alt = image.src.split("/").pop();
+            img.loading = "lazy";
+
+            link.appendChild(img);
+            container.appendChild(link);
+          });
+        }
+
+      } catch (error) {
+        console.error("Gallery error:", error);
+      }
+    }
+
+    loadGallery();
+
+  </script>
+
+</body>
+</html>
