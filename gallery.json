@@ -78,10 +78,10 @@
       ]
     },
     {
-      "title": "YCSE",
-      "cover": "images/paintings/12-ycse.jpg",
+      "title": "12-ycse",
+      "cover": "images/paintings/12-ycse.png",
       "images": [
-        "images/paintings/12-ycse.jpg"
+        "images/paintings/12-ycse.png"
       ]
     },
     {
@@ -89,6 +89,13 @@
       "cover": "images/paintings/dirtydiffsmallercctxt2.jpg",
       "images": [
         "images/paintings/dirtydiffsmallercctxt2.jpg"
+      ]
+    },
+    {
+      "title": "fin",
+      "cover": "images/paintings/fin.jpg",
+      "images": [
+        "images/paintings/fin.jpg"
       ]
     },
     {
@@ -111,77 +118,84 @@
       "images": [
         "images/paintings/martytallnoise.jpg"
       ]
-    },
-    {
-      "title": "Commission",
-      "cover": "images/paintings/saloniblur.jpg",
-      "images": [
-        "images/paintings/saloniblur.jpg"
-      ]
     }
   ],
   "projects": [
     {
-      "title": "IMG_2749",
+      "title": "\u00e8re Studio - Painting ",
+      "cover": "images/projects/1-paintings.jpg",
+      "images": [
+        "images/projects/1-paintings.jpg"
+      ]
+    },
+    {
+      "title": "Chachalate - Cocoa Pods",
+      "cover": "images/projects/2-cocoa.png",
+      "images": [
+        "images/projects/2-cocoa.png"
+      ]
+    },
+    {
+      "title": "Thanksgiving Nametags",
+      "cover": "images/projects/3-namecards.png",
+      "images": [
+        "images/projects/3-namecards.png"
+      ]
+    },
+    {
+      "title": "Commission",
+      "cover": "images/projects/4-commission.jpg",
+      "images": [
+        "images/projects/4-commission.jpg"
+      ]
+    },
+    {
+      "title": "\u00e8re Studio - Mural",
+      "cover": "images/projects/5-ere.jpg",
+      "images": [
+        "images/projects/5-ere.jpg"
+      ]
+    },
+    {
+      "title": "Caf\u00e9 An - Menu",
+      "cover": "images/projects/6-cafeAn.jpg",
+      "images": [
+        "images/projects/6-cafeAn.jpg"
+      ]
+    },
+    {
+      "title": "Lychuu Market Bookmarks",
+      "cover": "images/projects/7-bookmarks.png",
+      "images": [
+        "images/projects/7-bookmarks.png"
+      ]
+    },
+    {
+      "title": "Entracte Jazz - Menu",
       "cover": "images/projects/IMG_2749.PNG",
       "images": [
         "images/projects/IMG_2749.PNG"
       ]
     },
     {
-      "title": "basque",
+      "title": "Bakerrae - Food Illustration",
       "cover": "images/projects/basque.png",
       "images": [
         "images/projects/basque.png"
       ]
     },
     {
-      "title": "bendersfull",
-      "cover": "images/projects/bendersfull.png",
+      "title": "Hodo Kwaja - Food Illustration",
+      "cover": "images/projects/hotteok2.jpg",
       "images": [
-        "images/projects/bendersfull.png"
+        "images/projects/hotteok2.jpg"
       ]
     },
     {
-      "title": "cafean",
-      "cover": "images/projects/cafean.jpg",
-      "images": [
-        "images/projects/cafean.jpg"
-      ]
-    },
-    {
-      "title": "issho_big",
+      "title": "Issho - Food Illustration",
       "cover": "images/projects/issho_big.jpg",
       "images": [
         "images/projects/issho_big.jpg"
-      ]
-    },
-    {
-      "title": "savethebees3",
-      "cover": "images/projects/savethebees3.jpg",
-      "images": [
-        "images/projects/savethebees3.jpg"
-      ]
-    },
-    {
-      "title": "sdasa1",
-      "cover": "images/projects/sdasa1.jpg",
-      "images": [
-        "images/projects/sdasa1.jpg"
-      ]
-    },
-    {
-      "title": "sdasa2",
-      "cover": "images/projects/sdasa2.jpg",
-      "images": [
-        "images/projects/sdasa2.jpg"
-      ]
-    },
-    {
-      "title": "tableback",
-      "cover": "images/projects/tableback.png",
-      "images": [
-        "images/projects/tableback.png"
       ]
     }
   ],

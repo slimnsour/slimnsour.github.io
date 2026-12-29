@@ -21,62 +21,189 @@
 
   <div id="site-footer"></div>
 
+  <!-- ARTWORK DETAIL OVERLAY -->
+
+  <div id="artwork-overlay" class="artwork-overlay">
+
+    <button class="overlay-close" id="overlay-close" aria-label="Close">
+      &times;
+    </button>
+
+    <div class="artwork-detail">
+
+      <div class="artwork-images">
+
+        <button class="viewer-arrow prev" id="image-prev"
+                aria-label="Previous project">
+          &#10094;
+        </button>
+
+        <div id="artwork-image-list"></div>
+
+        <button class="viewer-arrow next" id="image-next"
+                aria-label="Next project">
+          &#10095;
+        </button>
+
+      </div>
+
+      <div class="artwork-footer">
+        <a
+          id="project-page-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          VIEW PROJECT ↗
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+
   <script>
 
     // ALWAYS START AT TOP ON REFRESH
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
-}
 
-window.scrollTo(0, 0);
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+
+    window.scrollTo(0, 0);
+
 
     const ROOT = "/";
 
-    // LOAD SHARED HEADER AND FOOTER
 
-    async function loadPartials() {
-      try {
-        const header = await fetch(ROOT + "partials/header.html");
+    // ARTWORK DETAIL VIEW
 
-        if (!header.ok) {
-          throw new Error("Could not load header.html");
-        }
+    const overlay = document.getElementById("artwork-overlay");
+    const artworkImages = document.getElementById("artwork-image-list");
+    const projectPageLink = document.getElementById("project-page-link");
 
-        document.getElementById("site-header").innerHTML =
-          await header.text();
+    const prevButton = document.getElementById("image-prev");
+    const nextButton = document.getElementById("image-next");
 
-        // SET ACTIVE NAVIGATION PAGE
-        const currentPage =
-          window.location.pathname.split("/").filter(Boolean).pop()
-          || "index.html";
+    let currentProjectList = [];
+    let currentProjectIndex = 0;
 
-        document.querySelectorAll("#site-header nav a").forEach(link => {
-          const linkPage = link.getAttribute("href")
-            .split("#")[0]
-            .split("/")
-            .filter(Boolean)
-            .pop() || "index.html";
 
-          if (linkPage === currentPage) {
-            link.setAttribute("aria-current", "page");
-          }
-        });
-
-        const footer = await fetch(ROOT + "partials/footer.html");
-
-        if (!footer.ok) {
-          throw new Error("Could not load footer.html");
-        }
-
-        document.getElementById("site-footer").innerHTML =
-          await footer.text();
-
-      } catch (error) {
-        console.error("Could not load page elements:", error);
-      }
+    function sitePath(path) {
+      return ROOT + String(path).replace(/^\/+/, "");
     }
 
-    loadPartials();
+
+    function openProject(project, projects) {
+      currentProjectList = projects;
+      currentProjectIndex = projects.indexOf(project);
+
+      showProject();
+
+      overlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+      overlay.scrollTop = 0;
+    }
+
+
+    function showProject() {
+      const project = currentProjectList[currentProjectIndex];
+
+      if (!project) return;
+
+      artworkImages.replaceChildren();
+
+      // DISPLAY PROJECT IMAGES
+
+      project.images.forEach((src, index) => {
+        const img = document.createElement("img");
+
+        img.onload = () => {
+          if (img.naturalWidth > img.naturalHeight) {
+            img.classList.add("landscape-image");
+          }
+        };
+
+        img.src = sitePath(src);
+        img.alt = `${project.title || "Untitled"} - Image ${index + 1}`;
+        img.loading = index === 0 ? "eager" : "lazy";
+
+        enableImageFade(img, index);
+
+        artworkImages.appendChild(img);
+      });
+
+
+      // PROJECT PAGE LINK
+
+      if (project.projectPage) {
+        projectPageLink.href = sitePath(project.projectPage);
+        projectPageLink.style.display = "inline-block";
+      } else {
+        projectPageLink.style.display = "none";
+      }
+
+
+      // PROJECT NAVIGATION
+
+      const hasMultipleProjects = currentProjectList.length > 1;
+
+      prevButton.style.display = hasMultipleProjects ? "flex" : "none";
+      nextButton.style.display = hasMultipleProjects ? "flex" : "none";
+
+      overlay.scrollTop = 0;
+    }
+
+
+    function showNextProject() {
+      if (!currentProjectList.length) return;
+
+      currentProjectIndex =
+        (currentProjectIndex + 1) % currentProjectList.length;
+
+      showProject();
+    }
+
+
+    function showPreviousProject() {
+      if (!currentProjectList.length) return;
+
+      currentProjectIndex =
+        (currentProjectIndex - 1 + currentProjectList.length)
+        % currentProjectList.length;
+
+      showProject();
+    }
+
+
+    function closeProject() {
+      overlay.classList.remove("active");
+      document.body.style.overflow = "";
+
+      artworkImages.replaceChildren();
+
+      currentProjectList = [];
+      currentProjectIndex = 0;
+    }
+
+
+    prevButton.addEventListener("click", showPreviousProject);
+    nextButton.addEventListener("click", showNextProject);
+
+    document.getElementById("overlay-close")
+      .addEventListener("click", closeProject);
+
+
+    // KEYBOARD NAVIGATION
+
+    document.addEventListener("keydown", event => {
+      if (!overlay.classList.contains("active")) return;
+
+      if (event.key === "Escape") closeProject();
+      if (event.key === "ArrowRight") showNextProject();
+      if (event.key === "ArrowLeft") showPreviousProject();
+    });
 
 
     // IMAGE FADE-IN
@@ -100,6 +227,56 @@ window.scrollTo(0, 0);
     }
 
 
+    // LOAD SHARED HEADER AND FOOTER
+
+    async function loadPartials() {
+      try {
+        const header = await fetch(ROOT + "partials/header.html");
+
+        if (!header.ok) {
+          throw new Error("Could not load header.html");
+        }
+
+        document.getElementById("site-header").innerHTML =
+          await header.text();
+
+
+        // SET ACTIVE NAVIGATION PAGE
+
+        function normalizePath(path) {
+          return path.replace(/\/index\.html$/, "").replace(/\/+$/, "") || "/";
+        }
+
+        const currentPath = normalizePath(window.location.pathname);
+
+        document.querySelectorAll("#site-header nav a").forEach(link => {
+          const linkPath = normalizePath(
+            new URL(link.getAttribute("href"), window.location.origin).pathname
+          );
+
+          if (linkPath === currentPath) {
+            link.setAttribute("aria-current", "page");
+          }
+        });
+
+
+        const footer = await fetch(ROOT + "partials/footer.html");
+
+        if (!footer.ok) {
+          throw new Error("Could not load footer.html");
+        }
+
+        document.getElementById("site-footer").innerHTML =
+          await footer.text();
+
+      } catch (error) {
+        console.error("Could not load page elements:", error);
+      }
+    }
+
+    loadPartials();
+
+
     // LOAD PROJECT GALLERY
 
     async function loadProjects() {
@@ -115,6 +292,9 @@ window.scrollTo(0, 0);
         const container = document.getElementById("projects-gallery");
 
         container.replaceChildren();
+
+
+        // LOAD IMAGE DIMENSIONS
 
         const items = await Promise.all(
           projects.map(project => new Promise(resolve => {
@@ -136,11 +316,12 @@ window.scrollTo(0, 0);
               resolve(null);
             };
 
-            cover.src = ROOT + project.cover;
+            cover.src = sitePath(project.cover);
           }))
         );
 
         const validProjects = items.filter(Boolean);
+
 
         // SEPARATE BY ORIENTATION
 
@@ -151,6 +332,7 @@ window.scrollTo(0, 0);
         const other = validProjects.filter(
           project => project.width <= project.height
         );
+
 
         // ALTERNATE LAYOUT
 
@@ -189,6 +371,7 @@ window.scrollTo(0, 0);
           pattern++;
         }
 
+
         // CREATE PROJECT THUMBNAILS
 
         arranged.forEach((project, index) => {
@@ -200,14 +383,11 @@ window.scrollTo(0, 0);
           }
 
           const link = document.createElement("a");
-          link.href = project.projectPage
-            ? ROOT + project.projectPage
-            : ROOT + project.cover;
-
+          link.href = sitePath(project.cover);
           link.className = "artwork-thumbnail";
 
           const img = document.createElement("img");
-          img.src = ROOT + project.cover;
+          img.src = sitePath(project.cover);
           img.alt = project.title || "Untitled";
           img.loading = "lazy";
 
@@ -215,26 +395,39 @@ window.scrollTo(0, 0);
 
           link.appendChild(img);
 
-          const overlay = document.createElement("div");
-          overlay.className = "gallery-overlay";
+
+          // OPEN PROJECT VIEWER ON IMAGE CLICK
+
+          link.addEventListener("click", event => {
+            event.preventDefault();
+            openProject(project, validProjects);
+          });
+
+
+          const galleryOverlay = document.createElement("div");
+          galleryOverlay.className = "gallery-overlay";
 
           const title = document.createElement("div");
           title.className = "gallery-title";
           title.textContent = project.title || "Untitled";
 
-          overlay.appendChild(title);
+          galleryOverlay.appendChild(title);
+
 
           if (project.projectPage) {
             const projectLink = document.createElement("a");
-            projectLink.href = ROOT + project.projectPage;
+
+            projectLink.href = sitePath(project.projectPage);
             projectLink.className = "project-link";
             projectLink.textContent = "View project →";
 
-            overlay.appendChild(projectLink);
+            galleryOverlay.appendChild(projectLink);
           }
 
+
           item.appendChild(link);
-          item.appendChild(overlay);
+          item.appendChild(galleryOverlay);
+
           container.appendChild(item);
         });
 
@@ -246,6 +439,7 @@ window.scrollTo(0, 0);
     }
 
     loadProjects();
+
   </script>
 
 </body>
